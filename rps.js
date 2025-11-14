@@ -32,15 +32,17 @@ function playRound(playerSelection, computerSelection) {
   }
 }
 
-// Asks the user to pick
+// Asks the user to pick, play one round, show result
 function game() {
   const playerChoice = prompt("rock, paper, or scissors?"); // human input
   const computerChoice = getComputerChoice(); // computer random choice
   const result = playRound(playerChoice, computerChoice);
 
-  console.log("You picked:", playerChoice);
-  console.log("Computer picked:", computerChoice);
-  console.log(result);
+  // Instead of console.log
+document.body.innerHTML += `<p>You picked: ${playerChoice}</p>`;
+document.body.innerHTML += `<p>Computer picked: ${computerChoice}</p>`;
+document.body.innerHTML += `<p>${result}</p>`;
+
 }
 
 // Run the game
