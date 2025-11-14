@@ -31,3 +31,17 @@ function playRound(playerSelection, computerSelection) {
     return "Computer wins!";
   }
 }
+
+// Asks the user to pick
+function game() {
+  const playerChoice = prompt("rock, paper, or scissors?"); // human input
+  const computerChoice = getComputerChoice(); // computer random choice
+  const result = playRound(playerChoice, computerChoice);
+
+  console.log("You picked:", playerChoice);
+  console.log("Computer picked:", computerChoice);
+  console.log(result);
+}
+
+// Run the game
+game();
