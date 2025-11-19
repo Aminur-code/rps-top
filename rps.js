@@ -8,6 +8,7 @@ function getComputerChoice() {
   const randomNumber = Math.floor(Math.random() * 3); // 0, 1, or 2
   return choices[randomNumber]; // pick based on random number
 }
+
 // playRound(playerSelection, computerSelection)
 // Decide the winner for one round
 function playRound(playerSelection, computerSelection) {
@@ -32,18 +33,32 @@ function playRound(playerSelection, computerSelection) {
   }
 }
 
-// Asks the user to pick, play one round, show result
+// NEW: function to run one round using a button click
+function playFromButton(playerChoice) {
+  const computerChoice = getComputerChoice();
+  const result = playRound(playerChoice, computerChoice);
+
+  document.body.innerHTML += `<p>You picked: ${playerChoice}</p>`;
+  document.body.innerHTML += `<p>Computer picked: ${computerChoice}</p>`;
+  document.body.innerHTML += `<p>${result}</p>`;
+}
+
+// buttons added
+document.getElementById("Rock").addEventListener("click", () => playFromButton("rock"));
+document.getElementById("Paper").addEventListener("click", () => playFromButton("paper"));
+document.getElementById("Scissors").addEventListener("click", () => playFromButton("scissors"));
+
+// REMOVE prompt version: you can keep the function if you want, but DON'T run it
+/*
 function game() {
   const playerChoice = prompt("rock, paper, or scissors?"); // human input
   const computerChoice = getComputerChoice(); // computer random choice
   const result = playRound(playerChoice, computerChoice);
 
-  // Instead of console.log
-document.body.innerHTML += `<p>You picked: ${playerChoice}</p>`;
-document.body.innerHTML += `<p>Computer picked: ${computerChoice}</p>`;
-document.body.innerHTML += `<p>${result}</p>`;
-
+  document.body.innerHTML += `<p>You picked: ${playerChoice}</p>`;
+  document.body.innerHTML += `<p>Computer picked: ${computerChoice}</p>`;
+  document.body.innerHTML += `<p>${result}</p>`;
 }
+*/
 
-// Run the game
-game();
+// game();
